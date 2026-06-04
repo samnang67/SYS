@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងអវត្តមាន</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            border: 1px solid #334155;
+        }
+        h1 {
+            color: #38bdf8;
+            margin-top: 0;
+            font-size: 24px;
+        }
+        p {
+            color: #94a3b8;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+        #qrcode {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🔔 ស្កេន QR ដើម្បីកត់វត្តមាន</h1>
+    <p>សូមប្រើប្រាស់ទូរស័ព្ទដៃផ្ទាល់ខ្លួន ដើម្បីស្កេន QR Code ខាងក្រោមក្នុងការកត់ត្រាថ្ងៃចូលធ្វើការ</p>
+    
+    <div id="qrcode"></div>
+
+    <div class="footer">ប្រព័ន្ធគ្រប់គ្រងវត្តមានបុគ្គលិកអនឡាញ v1.0</div>
+</div>
+
+<script>
+    // 💡 ជំហានសំខាន់៖ ពេលបង្ហោះឡើង GitHub Pages រួចរាល់ 
+    // ត្រូវយក Link នៃទំព័រ staff-scan.html មកដូរត្រង់នេះ (ឧទាហរណ៍ខាងក្រោម)៖
+    const staffScanUrl = "https://yourusername.github.io/yourproject/staff-scan.html"; 
+
+    // បង្កើត QR Code ដោយស្វ័យប្រវត្ត
+    new QRCode(document.getElementById("qrcode"), {
+        text: staffScanUrl,
+        width: 250,
+        height: 250,
+        colorDark : "#0f172a",
+        colorLight : "#ffffff",
+        correctLevel : QRCode.CorrectLevel.H
+    });
+</script>
+
+</body>
+</html>

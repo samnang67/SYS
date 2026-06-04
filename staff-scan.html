@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>បុគ្គលិកកត់វត្តមានការងារ</title>
+    <style>
+        /* Background Gradient មានចលនារត់ចុះឡើង */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #2e1065, #1e293b);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ដុំពពកពន្លឺអណ្តែតខាងក្រោយ */
+        .circle-shape {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(3, 105, 161, 0.4), rgba(124, 58, 237, 0.4));
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 1;
+            animation: floatObject 8s ease-in-out infinite alternate;
+        }
+        .circle-1 { width: 300px; height: 300px; top: -50px; left: -50px; }
+        .circle-2 { width: 250px; height: 250px; bottom: -50px; right: -50px; animation-delay: 2s; }
+
+        @keyframes floatObject {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(40px) scale(1.1); }
+        }
+
+        /* ប្រអប់ទម្រង់ស្ទីលកញ្ចក់ថ្លា (Glassmorphism) */
+        .form-box {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            max-width: 400px;
+            width: 100%;
+            padding: 35px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 10;
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideUpFade {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h2 {
+            text-align: center;
+            color: #ffffff;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 24px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        label {
+            font-weight: 500;
+            color: #cbd5e1;
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background: rgba(15, 23, 42, 0.6);
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
+            background: linear-gradient(135deg, #0391d7, #0478b3);
+        }
+
+        button:disabled {
+            background: #475569;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .alert {
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            margin-bottom: 22px;
+            font-size: 14px;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success { background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3); }
+        .error { background: rgba(220, 38, 38, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+        
+        ::placeholder { color: #64748b; }
+        option { background: #0f172a; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="circle-shape circle-1"></div>
+<div class="circle-shape circle-2"></div>
+
+<div class="form-box">
+    <h2>📝 កត់វត្តមានការងារ</h2>
+    
+    <div id="msg" class="alert"></div>
+
+    <form id="attendanceForm">
+        <label for="staffName">សូមវាយបញ្ចូលឈ្មោះរបស់អ្នក៖</label>
+        <input type="text" id="staffName" placeholder="ឧទាហរណ៍៖ សុក ចាន់ដារ៉ា" required>
+
+        <label for="staffID">សូមវាយបញ្ចូលលេខអត្តលេខ (ID)៖</label>
+        <input type="text" id="staffID" placeholder="ឧទាហរណ៍៖ EMP001" required>
+
+        <label for="status">សកម្មភាព៖</label>
+        <select id="status" required>
+            <option value="ចូលធ្វើការ (Check-In)">ចូលធ្វើការ (Check-In)</option>
+            <option value="ចេញពីធ្វើការ (Check-Out)">ចេញពីធ្វើការ (Check-Out)</option>
+        </select>
+
+        <button type="submit" id="submitBtn">បញ្ជូនវត្តមាន</button>
+    </form>
+</div>
+
+<script>
+    // 💡 ភ្ជាប់ទៅកាន់ Link Google Sheets Apps Script ថ្មីរបស់អ្នករួចរាល់
+    const googleSheetUrl = "https://script.google.com/macros/s/AKfycbxXjkLUBp74z-6aZtjm03tKPQL3AT6BzlLf_PyMgdHUHYPA9yTAF3C8rMZzw6KV-exZ/exec"; 
+
+    document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('staffName').value.trim();
+        const id = document.getElementById('staffID').value.trim();
+        const status = document.getElementById('status').value;
+        const time = new Date().toLocaleString('km-KH');
+        const msgDiv = document.getElementById('msg');
+        const btn = document.getElementById('submitBtn');
+
+        // បិទប៊ូតុង និងបង្ហាញស្ថានភាព Loading
+        btn.disabled = true;
+        btn.innerHTML = '🕒 កំពុងបញ្ជូនទិន្នន័យ...';
+        msgDiv.style.display = "none";
+
+        // រៀបចំកញ្ចប់ទិន្នន័យស្អាតដាច់ពីគ្នា ផ្ញើទៅកាន់កូដ Apps Script ថ្មី
+        const newRecord = { 
+            name: name, 
+            id: id, 
+            status: status, 
+            time: time 
+        };
+
+        // ប្រើប្រាស់ Mode 'no-cors' ដើម្បីកុំឱ្យទាក់ Security របស់ Google Sheets
+        fetch(googleSheetUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newRecord)
+        })
+        .then(() => {
+            // បង្ហាញសារជោគជ័យភ្លាមៗ
+            msgDiv.className = "alert success";
+            msgDiv.innerHTML = `🎉 <b>ជោគជ័យ!</b> វត្តមានរបស់លោកអ្នកត្រូវបានកត់ចូលប្រព័ន្ធរួចរាល់។`;
+            msgDiv.style.display = "block";
+            document.getElementById('attendanceForm').reset();
+            
+            btn.disabled = false;
+            btn.innerText = "បញ្ជូនវត្តមាន";
+        })
+        .catch(err => {
+            // ករណីមានបញ្ហាអ៊ីនធឺណិតដាច់ទាំងស្រុង
+            msgDiv.className = "alert error";
+            msgDiv.innerText = "❌ មានបញ្ហាក្នុងការផ្ញើទិន្នន័យ៖ " + err;
+            msgDiv.style.display = "block";
+            btn.disabled = false;
+            btn.innerText = "បញ្ជូនវត្តមាន";
+        });
+    });
+</script>
+
+</body>
+</html>
